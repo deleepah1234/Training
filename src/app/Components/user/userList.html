@@ -1,0 +1,20 @@
+<p>user works!</p>
+
+<!-- user-list.component.html --> 
+<mat-form-field appearance="fill"> 
+  <mat-label>Search users</mat-label> 
+  <input matInput [(ngModel)]="searchTerm" (input)="search()"> 
+</mat-form-field> 
+<mat-table [dataSource]="filteredUsers"> 
+  <ng-container matColumnDef="name"> 
+    <mat-header-cell *matHeaderCellDef>Name</mat-header-cell> 
+    <mat-cell *matCellDef="let user"><a [routerLink]="['/users', user.id]">{{ user.name }}</a></mat-cell> 
+  </ng-container> 
+  <ng-container matColumnDef="email"> 
+    <mat-header-cell *matHeaderCellDef>Email</mat-header-cell> 
+    <mat-cell *matCellDef="let user">{{ user.email }}</mat-cell> 
+  </ng-container> 
+  <mat-header-row *matHeaderRowDef="['name', 'email']"></mat-header-row> 
+  <mat-row *matRowDef="let row; columns: ['name', 'email']"></mat-row> 
+</mat-table> 
+<mat-spinner *ngIf="!users.length"></mat-spinner> 
